@@ -1,0 +1,333 @@
+﻿<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gatsinos Winery</title>
+  <style>
+    :root {
+      --burgundy: #4c1f33;
+      --deep-burgundy: #351423;
+      --earth: #8c6b4f;
+      --light-cream: #f7f1eb;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--light-cream);
+      color: var(--deep-burgundy);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--burgundy);
+      color: var(--white);
+      padding: 1.5rem 5vw;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 8px 20px rgba(53, 20, 35, 0.18);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      letter-spacing: 0.08em;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 600;
+    }
+
+    nav a:first-child {
+      margin-left: 0;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      min-height: 60vh;
+      background: var(--deep-burgundy);
+      color: var(--white);
+    }
+
+    .hero-content {
+      padding: 4rem 5vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero h2 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      margin: 0 0 1rem;
+    }
+
+    .hero p {
+      max-width: 520px;
+      font-size: 1.1rem;
+    }
+
+    .hero-image {
+      background: url("images/IMG_5070.jpg") center/cover;
+    }
+
+    section {
+      padding: 4rem 5vw;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--burgundy);
+    }
+
+    .winery-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .winery-image {
+      min-height: 260px;
+      border-radius: 8px;
+      background: url("images/IMG_5069.jpg") center/cover;
+    }
+
+    .wines {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .wine-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(53, 20, 35, 0.08);
+      border-top: 4px solid var(--earth);
+    }
+
+    .wine-card img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+      margin-bottom: 1.5rem;
+      background: var(--light-cream);
+    }
+
+    .wine-card h4 {
+      margin-top: 0;
+      font-size: 1.4rem;
+      color: var(--burgundy);
+    }
+
+    .wine-card span {
+      display: inline-block;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: var(--earth);
+      letter-spacing: 0.08em;
+    }
+
+    .contact {
+      background: var(--deep-burgundy);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .contact div {
+      line-height: 1.8;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-card {
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-card p {
+      margin: 0;
+      padding: 1rem;
+      font-size: 0.95rem;
+      color: var(--deep-burgundy);
+    }
+
+    footer {
+      background: var(--burgundy);
+      color: var(--white);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Κεφαλίδα με λογότυπο και πλοήγηση -->
+  <header>
+    <h1>Gatsinos Winery</h1>
+    <nav>
+      <a href="#hero">Αρχική</a>
+      <a href="#winery">Το Οινοποιείο</a>
+      <a href="#gallery">Στιγμές</a>
+      <a href="#wines">Κρασιά</a>
+      <a href="#contact">Επικοινωνία</a>
+    </nav>
+  </header>
+
+  <!-- Ηρωική ενότητα -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h2>Αυθεντικά κρασιά από τη Δάφνη Κορινθίας</h2>
+      <p>Στη Δάφνη Κορινθίας, λίγο έξω από τη Νεμέα, η οικογένεια Γάτσινου δημιουργεί κρασιά που αποτυπώνουν τον χαρακτήρα του τόπου, με σεβασμό στο αμπέλι και τη γη.</p>
+    </div>
+    <div class="hero-image" aria-hidden="true"></div>
+  </section>
+
+  <!-- Ενότητα Οινοποιείου -->
+  <section id="winery">
+    <h3>Το Οινοποιείο</h3>
+    <div class="winery-section">
+      <p>Το Gatsinos Winery είναι ένα μικρό οικογενειακό οινοποιείο στη Δάφνη Κορινθίας, στην καρδιά της ιστορικής Νεμέας. Με σεβασμό στη γη και την τοπική παράδοση, επικεντρωνόμαστε στην παραγωγή κρασιών που εκφράζουν τη μοναδικότητα του αμπελώνα μας και την αυθεντικότητα του τόπου.</p>
+      <p>Η φιλοσοφία μας βασίζεται στη φροντίδα του αμπελιού και στη σωστή διαχείριση κάθε σταδίου της οινοποίησης. Πιστεύουμε ότι το καλό κρασί ξεκινά από το αμπέλι, γι’ αυτό δημιουργούμε ετικέτες με χαρακτήρα, ισορροπία και ποιότητα, πάντα με μεράκι και αγάπη για το κρασί.</p>
+      <div class="winery-image" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Ενότητα Γκαλερί -->
+  <section id="gallery">
+    <h3>Στιγμές στο Κτήμα</h3>
+    <p>Μικρά στιγμιότυπα από την καθημερινότητά μας: από το αμπέλι μέχρι το ποτήρι.</p>
+    <div class="gallery-grid">
+      <figure class="gallery-card">
+        <img src="images/IMG_5064.jpg" alt="Οινοστάφυλα στον τρύγο">
+        <p>Σταφύλια Μοσχοφίλερο έτοιμα για διαλογή και ήπια μεταχείριση.</p>
+      </figure>
+      <figure class="gallery-card">
+        <img src="images/IMG_5066.jpg" alt="Δοκιμή κρασιού από δρύινο βαρέλι">
+        <p>Δοκιμές από τα βαρέλια για να διασφαλίζουμε την ισορροπία κάθε εσοδείας.</p>
+      </figure>
+      <figure class="gallery-card">
+        <img src="images/IMG_5065.jpg" alt="Ποτήρι κόκκινο κρασί δίπλα σε βιβλίο">
+        <p>Κρασί και εμπειρίες που συνοδεύουν στιγμές χαλάρωσης.</p>
+      </figure>
+      <figure class="gallery-card">
+        <img src="images/IMG_5071.jpg" alt="Σερβίρισμα λευκού κρασιού σε ποτήρι">
+        <p>Λευκές ετικέτες που φτιάχνονται σε μικρές παρτίδες για φίλους του οινοποιείου.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Ενότητα Κρασιών -->
+  <section id="wines">
+    <h3>Κρασιά</h3>
+    <div class="wines">
+      <article class="wine-card">
+        <img src="images/IMG_5061.png" alt="Σκάλα Λευκή μπουκάλι κρασιού">
+        <span>Σκάλα Λευκή</span>
+        <h4>Αρωματική φρεσκάδα</h4>
+        <p>Φρέσκο και αρωματικό λευκό κρασί με δροσερή οξύτητα και ευχάριστη ισορροπία. Ξεχωρίζει για τον καθαρό και ανάλαφρο χαρακτήρα του, ιδανικό για κάθε στιγμή.</p>
+        <p><strong>Ταιριάζει ιδανικά με:</strong> ψάρι, θαλασσινά, λευκά κρέατα, σαλάτες και ελαφριά πιάτα.</p>
+      </article>
+
+      <article class="wine-card">
+        <img src="images/0.jpg" alt="Σκάλα Κόκκινη μπουκάλι κρασιού">
+        <span>Σκάλα Κόκκινη</span>
+        <h4>Βελούδινη ισορροπία</h4>
+        <p>Ερυθρό κρασί με γεμάτο σώμα και πλούσιο αρωματικό χαρακτήρα. Μαλακό και ισορροπημένο, αποτυπώνει τον δυναμισμό της περιοχής και προσφέρει ζεστή, απολαυστική εμπειρία.</p>
+        <p><strong>Ταιριάζει ιδανικά με:</strong> κόκκινα κρέατα, ψητά, ζυμαρικά με κόκκινες σάλτσες και ώριμα τυριά.</p>
+      </article>
+
+      <article class="wine-card">
+        <img src="images/IMG_5062.png" alt="Ανοιξιάτικο Ροζέ μπουκάλι κρασιού">
+        <span>Ανοιξιάτικο Ροζέ (ημίγλυκο)</span>
+        <h4>Φρουτώδης απόλαυση</h4>
+        <p>Δροσερό και φρουτώδες ημίγλυκο κρασί, ιδανικό για ανοιξιάτικες και καλοκαιρινές στιγμές. Ελαφρύ και ευχάριστο, με ζωντανή, φιλική γεύση.</p>
+        <p><strong>Ταιριάζει ιδανικά με:</strong> φρούτα, ελαφριά γλυκά, πικάντικα πιάτα ή ως απεριτίφ.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Ενότητα Επικοινωνίας -->
+  <section id="contact">
+    <h3>Επικοινωνία</h3>
+    <div class="contact">
+      <div>
+        <strong>Διεύθυνση</strong><br>
+        Δάφνη Κορινθίας, Ελλάδα
+      </div>
+      <div>
+        <strong>Τηλέφωνο</strong><br>
+        +30 27460 00000
+      </div>
+      <div>
+        <strong>Email</strong><br>
+        info@gatsinoswinery.gr
+      </div>
+      <div>
+        <strong>Επισκέψεις & Πληροφορίες</strong><br>
+        Επικοινωνήστε μαζί μας για ξενάγηση και δοκιμή κρασιών
+      </div>
+    </div>
+  </section>
+
+  <!-- Υποσέλιδο -->
+  <footer>
+    © Gatsinos Winery
+  </footer>
+</body>
+</html>
